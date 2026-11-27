@@ -41,6 +41,7 @@ body {
   max-width: $website-container-max-width;
   padding-left: $website-container-base-padding;
   padding-right: $website-container-base-padding;
+  width: 100%;
 
   @if $website-container-type == "fixed" {
     transition: max-width 0.125s ease-out;
@@ -53,6 +54,7 @@ body {
 
 .#{$prefix}container-fullwidth {
   max-width: none;
+  width: 100%;
 }
 
 @if $website-container-max-width >= $breakpoint-sm {
