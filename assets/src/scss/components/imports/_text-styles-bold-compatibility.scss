@@ -1,0 +1,13 @@
+$textStylePrefix : null !default;
+
+&.#{$textStylePrefix}medium{
+  font-weight: $semibold;
+  font-size: $style-40px-font-size;
+  line-height: $style-40px-line-height;
+}
+
+&.#{$textStylePrefix}large{
+  font-weight: $semibold;
+  font-size: $style-50px-font-size;
+  line-height: $style-50px-line-height;
+}

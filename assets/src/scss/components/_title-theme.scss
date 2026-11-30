@@ -1,0 +1,45 @@
+// Import all abstracts
+@import "../abstracts/_abstracts.scss";
+
+$accent-color: $color-black !default;
+$color-theme: "dark" !default;
+$class: "main" !default; // hues = default body class
+
+@function get-color($color-theme: "light") {
+  @if $color-theme == "dark" {
+    @return $color-white;
+  } @else {
+    @return $accent-color;
+  }
+}
+
+@mixin apply-title-accent-color($title-accent-color) {
+  .title--accent {
+    &:after {
+      background-color: $title-accent-color;
+    }
+  }
+}
+
+.#{$class} {
+  @include apply-title-accent-color($accent-color);
+
+  .has-color,
+  &.has-color {
+    @each $color in (light, dark) {
+      &.color-#{$color},
+      .has-color.color-#{$color} {
+        @include apply-title-accent-color(get-color($color));
+      }
+    }
+
+    // Exception when .container is on light background AND has color theme class
+    &.color-light.#{$class} {
+      @include apply-title-accent-color($color-black);
+
+      .has-color.color-light {
+        @include apply-title-accent-color(get-color("light"));
+      }
+    }
+  }
+}
