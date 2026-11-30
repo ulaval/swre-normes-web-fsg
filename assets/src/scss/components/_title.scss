@@ -1,0 +1,75 @@
+// Import all abstracts
+@import "../abstracts/_abstracts.scss";
+@import "imports/_variables.scss";
+
+// Styles
+h1,h2,h3,h4,h5,h6 {
+  display: flex;
+  flex-direction: column;
+  $textStylePrefix: "title--";
+  @import "imports/_text-styles.scss";
+  @import "imports/_text-styles-bold-compatibility.scss";
+}
+
+.title {
+  &--accent {
+    &:after {
+      content: "";
+      display: flex;
+      height: 4px;
+      width: 40px;
+    }
+  }
+
+  &--center {
+    margin: auto;
+
+    &::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &--left {
+    text-align: left;
+
+    &::after {
+      margin-left: 0;
+      margin-right: auto;
+    }
+  }
+
+  &--right {
+    text-align: right;
+
+    &::after {
+      margin-left: auto;
+      margin-right: 0;
+    }
+  }
+
+  &--hero {
+    font-size: 3.75em;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 64px;
+  }
+}
+
+.title-description {
+  margin-top: 2em;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.paragraph--center {
+  text-align: center;
+}
+
+.paragraph--right {
+  text-align: right;
+}
+
+@import "_title-theme.scss";
