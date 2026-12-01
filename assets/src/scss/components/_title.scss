@@ -6,56 +6,38 @@
 h1,h2,h3,h4,h5,h6 {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  margin: 0;
   $textStylePrefix: "title--";
   @import "imports/_text-styles.scss";
   @import "imports/_text-styles-bold-compatibility.scss";
-}
 
-.title {
-  &--accent {
-    &:after {
-      content: "";
-      display: flex;
-      height: 4px;
-      width: 40px;
+  &.title {
+    &--right {
+      justify-content: flex-end;
+      text-align: right;
     }
-  }
 
-  &--center {
-    margin: auto;
-
-    &::after {
-      margin-left: auto;
-      margin-right: auto;
+    &--center {
+      justify-content: center;
+      text-align: center;
+      margin: auto;
     }
-  }
 
-  &--left {
-    text-align: left;
-
-    &::after {
-      margin-left: 0;
-      margin-right: auto;
+    &--accent {
+      &:after {
+        content: "";
+        display: flex;
+        height: 4px;
+        width: 40px;
+        margin: 0;
+      }
     }
-  }
-
-  &--right {
-    text-align: right;
-
-    &::after {
-      margin-left: auto;
-      margin-right: 0;
-    }
-  }
-
-  &--hero {
-    font-size: 3.75em;
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 64px;
   }
 }
 
+/*
 .title-description {
   margin-top: 2em;
 
@@ -70,6 +52,6 @@ h1,h2,h3,h4,h5,h6 {
 
 .paragraph--right {
   text-align: right;
-}
+}*/
 
 @import "_title-theme.scss";
